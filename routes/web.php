@@ -30,6 +30,18 @@ Route::get('/academics', function () {
     return Inertia::render('Academics');
 });
 
+Route::get('/faculties/{slug}', function ($slug) {
+    return Inertia::render('Faculty', ['slug' => $slug]);
+});
+
+Route::get('/departments/{slug}', function ($slug) {
+    return Inertia::render('Department', ['slug' => $slug]);
+});
+
+Route::get('/staff/{id}', function ($id) {
+    return Inertia::render('StaffProfile', ['id' => $id]);
+});
+
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');

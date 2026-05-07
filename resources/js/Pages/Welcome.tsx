@@ -21,7 +21,7 @@ const IconFlask = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M9 3h6M8 3l-3
 const IconBuilding = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10" />;
 const IconGrad = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M22 10v6M2 10l10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5" />;
 const IconArrow = ({ s = 18 }: { s?: number }) => <Svg size={s} d="M5 12h14M12 5l7 7-7 7" />;
-const IconChev = ({ s = 18 }: { s?: number }) => <Svg size={s} d="M9 18l6-6-6-6" />;
+const IconChev = ({ s = 18, cls = '' }: { s?: number; cls?: string }) => <Svg size={s} d="M9 18l6-6-6-6" cls={cls} />;
 const IconGlobe = ({ s = 16 }: { s?: number }) => <Svg size={s} d="M12 2a10 10 0 100 20A10 10 0 0012 2zM2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />;
 const IconNews = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M4 22h14a2 2 0 002-2V7.5L14.5 2H6a2 2 0 00-2 2v4M14 2v6h6M2 15h10M2 19h10M2 11h4" />;
 const IconCalendar = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M19 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM16 2v4M8 2v4M3 10h18" />;
@@ -78,8 +78,8 @@ const eventsItems = [
 const principalOfficers = [
   { role: 'Vice Chancellor', name: 'Prof. Sani Ahmad Yauta', img: '/images/Prof.-sani ahmad yauta current vs.jpeg' },
   { role: 'Deputy VC (Admin)', name: 'Prof. Mahmoud Umar', img: '/images/Prof Mahmoud Umar.jpg' },
-  { role: 'Deputy VC (Academic)', name: 'Prof. Sani Ahmed', img: 'https://images.unsplash.com/photo-1557862921-37829c790f19?w=400&q=80' },
-  { role: 'Registrar', name: 'Dr. Abubakar Aliyu Bafeto', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80' },
+  { role: 'Dean, Faculty of Science', name: 'Prof. Hajja Gana Hamza', img: '/images/Prof. Hajja Gana Hamza, Dean Faculty of Science.jpg' },
+  { role: 'Registrar', name: 'Dr. Abubakar Aliyu Bafeto', img: '/images/Dr. ABUBAKAR ALIYU BAFETO Registrar, Gombe State University.jpg' },
 ];
 
 const academicPrograms = [

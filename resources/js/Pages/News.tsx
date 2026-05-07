@@ -12,7 +12,7 @@ const Svg = ({ d, size = 20, cls = '' }: { d: string; size?: number; cls?: strin
     stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
     className={cls} aria-hidden="true"><path d={d} /></svg>
 );
-const IconChev  = ({ s = 18 }: { s?: number }) => <Svg size={s} d="M9 18l6-6-6-6" />;
+const IconChev  = ({ s = 18, cls = '' }: { s?: number, cls?: string }) => <Svg size={s} d="M9 18l6-6-6-6" cls={cls} />;
 const IconHome  = ({ s = 16 }: { s?: number }) => <Svg size={s} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10" />;
 const IconSearch = ({ s = 16 }: { s?: number }) => <Svg size={s} d="M11 17a6 6 0 100-12 6 6 0 000 12zm7 0l-3.5-3.5" />;
 const IconCal   = ({ s = 14 }: { s?: number }) => <Svg size={s} d="M19 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zM16 2v4M8 2v4M3 10h18" />;

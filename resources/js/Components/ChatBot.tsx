@@ -11,13 +11,13 @@ const STAFF: Record<string, {
   email?: string; bio: string; profileUrl: string; img: string;
 }> = {
   abubakar: {
-    name: 'Dr. Abubakar Aliyu',
+    name: 'Dr. Abubakar Aliyu Bafeto',
     role: 'Registrar',
     dept: 'Registry',
     email: 'registrar@gsu.edu.ng',
-    bio: 'Dr. Abubakar Aliyu serves as the Registrar of Gombe State University, overseeing all administrative and registry functions of the university.',
-    profileUrl: '#administration',
-    img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80',
+    bio: 'Dr. Abubakar Aliyu Bafeto is the Registrar of Gombe State University, responsible for administrative leadership and student records.',
+    profileUrl: '/administration',
+    img: '/images/Dr. ABUBAKAR ALIYU BAFETO Registrar, Gombe State University.jpg',
   },
   yauta: {
     name: 'Prof. Sani Ahmad Yauta',
@@ -28,15 +28,6 @@ const STAFF: Record<string, {
     profileUrl: '/administration',
     img: '/images/Prof.-sani ahmad yauta current vs.jpeg',
   },
-  ahmed: {
-    name: 'Prof. Sani Ahmed',
-    role: 'Deputy VC (Admin)',
-    dept: 'Administration',
-    email: 'dvc-admin@gsu.edu.ng',
-    bio: 'Prof. Sani Ahmed serves as the Deputy Vice Chancellor for Administration, managing the day-to-day administrative operations of the university.',
-    profileUrl: '/administration',
-    img: 'https://images.unsplash.com/photo-1557862921-37829c790f19?w=120&q=80',
-  },
   mahmoud: {
     name: 'Prof. Mahmoud Umar',
     role: 'Deputy VC (Admin)',
@@ -45,6 +36,33 @@ const STAFF: Record<string, {
     bio: 'Prof. Mahmoud Umar is the Deputy Vice Chancellor for Administration, assisting the Vice Chancellor in steering the affairs of the university.',
     profileUrl: '/administration',
     img: '/images/Prof Mahmoud Umar.jpg',
+  },
+  hamza: {
+    name: 'Prof. Hajja Gana Hamza',
+    role: 'Dean, Faculty of Science',
+    dept: 'Faculty of Science',
+    email: 'dean.science@gsu.edu.ng',
+    bio: 'Prof. Hajja Gana Hamza is the Dean of the Faculty of Science, dedicated to advancing scientific research and academic excellence.',
+    profileUrl: '/administration',
+    img: '/images/Prof. Hajja Gana Hamza, Dean Faculty of Science.jpg',
+  },
+  bursar: {
+    name: 'Mr. Jephania Shehu Tula',
+    role: 'Bursar',
+    dept: 'Bursary Department',
+    email: 'bursar@gsu.edu.ng',
+    bio: 'Mr. Tula manages the university\'s finances, budgeting, and accounting departments.',
+    profileUrl: '/administration',
+    img: 'https://images.unsplash.com/photo-1507152832244-10d45c7eda57?w=120&q=80',
+  },
+  librarian: {
+    name: 'Mal. Umar Muhammad Modibbo',
+    role: 'University Librarian',
+    dept: 'University Library',
+    email: 'librarian@gsu.edu.ng',
+    bio: 'Mal. Modibbo oversees the university library system, providing essential resources for research and learning.',
+    profileUrl: '/administration',
+    img: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=120&q=80',
   },
 };
 
@@ -55,125 +73,108 @@ function resolve(input: string): BotAnswer {
   const q = input.toLowerCase().trim();
 
   // ── Staff lookup ──
-  if (/abubakar|registrar|aliyu/.test(q) && !/yauta|mahmoud/.test(q)) {
+  if (/abubakar|registrar|aliyu|bafeto/.test(q)) {
     return {
-      text: `Here is the profile for **Dr. Abubakar Aliyu**, the Registrar of Gombe State University:`,
+      text: `Here is the profile for **Dr. Abubakar Aliyu Bafeto**, the Registrar:`,
       card: STAFF.abubakar,
-      link: { label: 'View Administration Section', url: '/administration' },
+      link: { label: 'View Administration', url: '/administration' },
     };
   }
-  if (/yauta|vice.?chancellor|vc\b/.test(q)) {
+  if (/yauta|vice.?chancellor|vc\b|sani.?ahmad/.test(q)) {
     return {
       text: `Here is the profile for **Prof. Sani Ahmad Yauta**, Vice Chancellor:`,
       card: STAFF.yauta,
-      link: { label: 'View Administration Section', url: '/administration' },
+      link: { label: 'View Administration', url: '/administration' },
     };
   }
   if (/mahmoud|umar|dvc.?admin|deputy.*admin/.test(q)) {
     return {
       text: `Here is the profile for **Prof. Mahmoud Umar**, Deputy VC (Admin):`,
       card: STAFF.mahmoud,
-      link: { label: 'View Administration Section', url: '/administration' },
+      link: { label: 'View Administration', url: '/administration' },
     };
   }
-  if (/sani|dvc.?admin|deputy.*admin/.test(q)) {
+  if (/hamza|hajja|dean.?science|faculty.?science/.test(q)) {
     return {
-      text: `Here is the profile for **Prof. Sani Ahmed**, Deputy VC (Admin):`,
-      card: STAFF.ahmed,
-      link: { label: 'View Administration Section', url: '#administration' },
+      text: `Here is the profile for **Prof. Hajja Gana Hamza**, Dean of the Faculty of Science:`,
+      card: STAFF.hamza,
+      link: { label: 'View Faculty of Science', url: '/faculties/science' },
     };
   }
-  if (/mahmud|dvc.?acad|deputy.*acad/.test(q)) {
+  if (/tula|jephania|bursar|finance|money|pay/.test(q) && !/fee|tuition/.test(q)) {
     return {
-      text: `Here is the profile for **Prof. Mahmud Umar**, Deputy VC (Academic):`,
-      card: STAFF.umar,
-      link: { label: 'View Administration Section', url: '#administration' },
+      text: `Here is the profile for **Mr. Jephania Shehu Tula**, the University Bursar:`,
+      card: STAFF.bursar,
+      link: { label: 'View Administration', url: '/administration' },
+    };
+  }
+  if (/modibbo|librarian|library|book|read/.test(q)) {
+    return {
+      text: `Here is the profile for **Mal. Umar Muhammad Modibbo**, the University Librarian:`,
+      card: STAFF.librarian,
+      link: { label: 'View Administration', url: '/administration' },
     };
   }
 
   // ── Admissions ──
-  if (/admiss|apply|application|utme|cut.?off|requirement/.test(q)) {
+  if (/admiss|apply|application|utme|cut.?off|requirement|entry/.test(q)) {
     return {
-      text: `**Admissions 2026/2027 is now open!**\n\nTo apply:\n1. Visit the e-portal and create an account\n2. Generate an invoice and make payment\n3. Complete the online application form\n\nRequirements: At least 5 O'Level credits including English and Mathematics, and meet the UTME cut-off mark for your chosen programme.`,
-      link: { label: 'Go to Admissions Section', url: '#admissions' },
+      text: `**Admissions 2026/2027 is now open!**\n\nTo apply:\n1. Visit the e-portal\n2. Generate a payment invoice\n3. Complete the online form\n\n**Requirements:**\n• UTME score meeting departmental cut-off\n• 5 O'Level credits (inc. English & Math)`,
+      link: { label: 'Go to Admissions Section', url: '/#admissions' },
     };
   }
 
   // ── Academics ──
+  if (/computer.?science|it\b|software/.test(q)) {
+    return {
+      text: `The **Department of Computer Science** is under the Faculty of Science. It offers high-quality training in AI, Software Engineering, and Data Science.`,
+      link: { label: 'Explore Computer Science', url: '/departments/computer-science' },
+    };
+  }
   if (/programme|undergraduate|postgraduate|masters|phd|degree|course|depart/.test(q)) {
     return {
-      text: `GSU offers **60+ academic programmes** across:\n\n• **Undergraduate Studies** — 12 Faculties\n• **Postgraduate Studies** — Master's & PhD programmes\n• **Remedial Science** — 1-Year bridging programme\n\nFaculties include Sciences, Medicine & Health, Law, Education, Arts & Social Sciences, Environmental Sciences, and more.`,
-      link: { label: 'View Academics Section', url: '#academics' },
+      text: `GSU offers over **60 academic programmes**. You can find detailed information about each faculty and department on our Academics page.`,
+      link: { label: 'View Academics', url: '/academics' },
     };
   }
 
   // ── Faculties ──
   if (/faculty|facult|school|college/.test(q)) {
     return {
-      text: `GSU has **12 Faculties & Institutes**:\n\n• Faculty of Sciences (11 Depts)\n• Faculty of Arts & Social Sciences (9 Depts)\n• Faculty of Medicine & Health Sciences (9 Depts)\n• Faculty of Environmental Sciences (4 Depts)\n• Faculty of Education (3 Depts)\n• Faculty of Law (2 Depts)\n\n…and more institutes.`,
-      link: { label: 'View All Faculties', url: '#faculties' },
+      text: `GSU has **12 Faculties & Institutes**, including:\n\n• **Faculty of Science** (Dean: Prof. Hajja Gana Hamza)\n• Faculty of Arts & Social Sciences\n• Faculty of Medicine & Health Sciences\n• Faculty of Law\n• Faculty of Education\n• Faculty of Environmental Sciences`,
+      link: { label: 'Explore Faculties', url: '/academics' },
     };
   }
 
   // ── Fees / Tuition ──
   if (/fee|tuition|payment|pay|school.?fee/.test(q)) {
     return {
-      text: `**Tuition Payment at GSU:**\n\nYou can pay your tuition fees through:\n• The **Student Portal** using Remita (online)\n• Any designated **commercial bank** using your generated payment invoice\n\nVisit the e-portal to generate your invoice first.`,
-      link: { label: 'Visit E-Portal', url: '#portals' },
+      text: `**Tuition & Fees:**\n\nFees vary by programme and level. You must log in to the **Student Portal** to generate your specific fee invoice for the 2026 session.`,
+      link: { label: 'Student E-Portal', url: '#portals' },
     };
   }
 
-  // ── Events ──
-  if (/event|convocation|ceremony|symposium|exhibition|homecoming/.test(q)) {
+  // ── Contact / Location ──
+  if (/contact|phone|email|address|location|where|find|map/.test(q)) {
     return {
-      text: `**Upcoming Events at GSU:**\n\n📅 **May 15** — 2026 Convocation Ceremony (GSU Main Auditorium)\n📅 **May 22** — International Research Symposium (Senate Building)\n📅 **June 01** — Faculty Science Exhibition (Science Complex)\n📅 **June 10** — Alumni Homecoming 2026 (University Sports Centre)`,
-      link: { label: 'View All Events', url: '#events' },
-    };
-  }
-
-  // ── Research ──
-  if (/research|grant|publication|journal|lab/.test(q)) {
-    return {
-      text: `**Research at GSU:**\n\nGSU is committed to world-class research and innovation. The Faculty of Medicine recently won a **Federal Research Grant**. The new **School of Computing and AI Research** was also established in 2026.\n\nFor research enquiries, contact the Directorate of Research & Development.`,
-      link: { label: 'Learn More', url: '#research' },
-    };
-  }
-
-  // ── Contact ──
-  if (/contact|phone|email|address|location|where|find/.test(q)) {
-    return {
-      text: `**Contact Gombe State University:**\n\n📍 Tudun Wada, Gombe State, Nigeria\n📞 +234 803 000 0000\n📧 info@gsu.edu.ng\n🌐 www.gsu.edu.ng`,
-      link: { label: 'View Contact Section', url: '#contact' },
-    };
-  }
-
-  // ── Portal ──
-  if (/portal|login|student.?portal|e.?portal/.test(q)) {
-    return {
-      text: `The **GSU Student E-Portal** gives you access to:\n• Course registration\n• Results & transcripts\n• Tuition fee payment\n• Timetables & academic calendar\n\nLog in with your student ID and password.`,
-      link: { label: 'Go to E-Portal', url: '#portals' },
-    };
-  }
-
-  // ── About / General ──
-  if (/about|history|when|founded|established|gsu|gombe/.test(q)) {
-    return {
-      text: `**About Gombe State University (GSU):**\n\nEstablished in **2004**, GSU is the premier state university in Gombe State, Nigeria. Located in Tudun Wada, it is **NUC Accredited** and offers world-class education to over **30,000 students** across 12 faculties and institutes.`,
-      link: { label: 'Read More About GSU', url: '#about' },
+      text: `**Contact Details:**\n\n📍 **Main Campus:** Tudun Wada, Gombe State\n📞 **Support:** +234 803 000 0000\n📧 **Email:** info@gsu.edu.ng`,
+      link: { label: 'Contact Us', url: '#contact' },
     };
   }
 
   // ── Greeting ──
   if (/^(hi|hello|hey|good\s|morning|evening|afternoon|salaam|greet)/.test(q)) {
+    const hr = new Date().getHours();
+    const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
     return {
-      text: `👋 Hello! Welcome to the **GSU Virtual Assistant**.\n\nI can help you with:\n• Finding staff profiles (e.g. "Find Dr. Abubakar")\n• Admissions information\n• Academic programmes & faculties\n• Events, fees, and contacts\n\nWhat would you like to know?`,
+      text: `👋 ${greet}! I'm the **GSU Virtual Assistant**.\n\nI can help you with staff profiles, admissions, programmes, and fees. What's on your mind?`,
     };
   }
 
   // ── Fallback ──
   return {
-    text: `I'm sorry, I couldn't find a direct answer to **"${input}"**.\n\nTry asking about:\n• A staff member (e.g. "Find Dr. Abubakar")\n• Admissions, fees, or programmes\n• Events, faculties, or contact info\n\nOr contact us at **info@gsu.edu.ng**.`,
-    link: { label: 'Contact GSU', url: '#contact' },
+    text: `I'm not sure I understand that. Try asking about:\n\n• **Staff:** "Who is the Registrar?"\n• **Admissions:** "How do I apply?"\n• **Academics:** "List of faculties"\n• **Fees:** "Tuition information"`,
+    link: { label: 'General Help', url: '/academics' },
   };
 }
 

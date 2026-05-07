@@ -17,11 +17,11 @@ const IconHome  = ({ s = 16 }: { s?: number }) => <Svg size={s} d="M3 9l9-7 9 7v
 const principalOfficers = [
   { role: 'Vice Chancellor', name: 'Prof. Sani Ahmad Yauta', img: '/images/Prof.-sani ahmad yauta current vs.jpeg', bio: 'Prof. Yauta is a distinguished academic and administrator currently serving as the Vice Chancellor of Gombe State University.' },
   { role: 'Deputy VC (Admin)', name: 'Prof. Mahmoud Umar', img: '/images/Prof Mahmoud Umar.jpg', bio: 'Prof. Mahmoud Umar serves as the Deputy Vice Chancellor for Administration, overseeing the administrative functions and institutional governance.' },
-  { role: 'Deputy VC (Academic)', name: 'Prof. Sani Ahmed', img: 'https://images.unsplash.com/photo-1557862921-37829c790f19?w=600&q=80', bio: 'Prof. Ahmed oversees the academic programmes, standards, and student affairs of the university.' },
-  { role: 'Registrar', name: 'Dr. Abubakar Aliyu Bafeto', img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80', bio: 'Dr. Abubakar Aliyu Bafeto serves as the Registrar, managing records, admissions, and general administration.' },
-  { role: 'Bursar', name: 'Mr. Jephania Shehu Tula', img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&q=80', bio: 'Mr. Tula manages the university\'s finances, budgeting, and accounting departments.' },
-  { role: 'Librarian', name: 'Mal. Umar Muhammad Modibbo', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80', bio: 'Mal. Modibbo oversees the university library system, providing essential resources for research and learning.' },
+  { role: 'Registrar', name: 'Dr. Abubakar Aliyu Bafeto', img: '/images/Dr. ABUBAKAR ALIYU BAFETO Registrar, Gombe State University.jpg', bio: 'Dr. Abubakar Aliyu Bafeto serves as the Registrar, managing records, admissions, and general administration.' },
+  { role: 'Bursar', name: 'Mr. Jephania Shehu Tula', img: 'https://images.unsplash.com/photo-1507152832244-10d45c7eda57?w=600&q=80', bio: 'Mr. Tula manages the university\'s finances, budgeting, and accounting departments.' },
+  { role: 'Librarian', name: 'Mal. Umar Muhammad Modibbo', img: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=600&q=80', bio: 'Mal. Modibbo oversees the university library system, providing essential resources for research and learning.' },
   { role: 'Dean, Student Affairs', name: 'Dr. Sani S. Abubakar', img: '/images/Dean Student Affairs – Gombe State University.jpeg', bio: 'Dr. Abubakar oversees student welfare, campus life, and student union activities.' },
+  { role: 'Dean, Faculty of Science', name: 'Prof. Hajja Gana Hamza', img: '/images/Prof. Hajja Gana Hamza, Dean Faculty of Science.jpg', bio: 'Prof. Hamza is the Dean of the Faculty of Science, responsible for academic leadership and research excellence in the sciences.' },
 ];
 
 const administrativeUnits = [

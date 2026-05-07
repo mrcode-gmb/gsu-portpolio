@@ -11,7 +11,7 @@ const Svg = ({ d, size = 20, cls = '' }: { d: string; size?: number; cls?: strin
     stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
     className={cls} aria-hidden="true"><path d={d} /></svg>
 );
-const IconChev  = ({ s = 18 }: { s?: number }) => <Svg size={s} d="M9 18l6-6-6-6" />;
+const IconChev  = ({ s = 18, cls = '' }: { s?: number, cls?: string }) => <Svg size={s} d="M9 18l6-6-6-6" cls={cls} />;
 const IconHome  = ({ s = 16 }: { s?: number }) => <Svg size={s} d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM9 22V12h6v10" />;
 const IconBook  = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />;
 const IconFlask = ({ s = 20 }: { s?: number }) => <Svg size={s} d="M9 3h6M8 3l-3 18h14L16 3M5 12h14" />;
@@ -84,22 +84,31 @@ export default function Academics({ auth }: PageProps) {
            </div>
            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {faculties.map((fac, i) => (
-                <div key={i} className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:border-green-300 transition-all">
+                <Link 
+                  key={i} 
+                  href={`/faculties/${fac.name.toLowerCase().includes('science') && !fac.name.toLowerCase().includes('environmental') ? 'science' : 'other'}`}
+                  className="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:border-green-300 hover:shadow-lg transition-all group"
+                >
                    <div className="flex items-center gap-4 mb-6">
-                      <div className="p-3 rounded-2xl bg-green-50 text-green-700">
+                      <div className="p-3 rounded-2xl bg-green-50 text-green-700 group-hover:bg-green-700 group-hover:text-white transition-colors">
                          <fac.Icon s={24} />
                       </div>
-                      <h3 className="font-bold text-gray-900">{fac.name}</h3>
+                      <h3 className="font-bold text-gray-900 group-hover:text-green-700 transition">{fac.name}</h3>
                    </div>
-                   <ul className="space-y-2">
-                      {fac.depts.map((dept, j) => (
+                   <ul className="space-y-2 mb-6">
+                      {fac.depts.slice(0, 5).map((dept, j) => (
                         <li key={j} className="text-sm text-gray-500 flex items-center gap-2">
                            <div className="w-1.5 h-1.5 rounded-full bg-green-200" />
                            {dept}
                         </li>
                       ))}
+                      {fac.depts.length > 5 && <li className="text-xs text-gray-400 italic">+{fac.depts.length - 5} more...</li>}
                    </ul>
-                </div>
+                   <div className="pt-4 border-t border-gray-50 flex items-center justify-between">
+                      <span className="text-[10px] font-black text-gold-600 uppercase">View Details</span>
+                      <IconChev s={14} cls="text-gold-600" />
+                   </div>
+                </Link>
               ))}
            </div>
         </div>
