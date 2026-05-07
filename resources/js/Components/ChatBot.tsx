@@ -229,6 +229,28 @@ function renderText(text: string) {
 // ── Main Component ────────────────────────────────────────────────────
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
+  const [displayText, setDisplayText] = useState('');
+  const fullText = 'AI Assistance';
+
+  useEffect(() => {
+    let i = 0;
+    let isDeleting = false;
+    const timer = setInterval(() => {
+      setDisplayText(fullText.slice(0, i));
+      if (!isDeleting) {
+        i++;
+        if (i > fullText.length) {
+          isDeleting = true;
+          setTimeout(() => {}, 2000); // Pause at end
+        }
+      } else {
+        i--;
+        if (i === 0) isDeleting = false;
+      }
+    }, 150);
+    return () => clearInterval(timer);
+  }, []);
+
   const [msgs, setMsgs] = useState<Msg[]>([{
     from: 'bot',
     text: '👋 Hello! I\'m the **GSU Virtual Assistant**.\n\nHow can I help you today? You can ask me about staff, admissions, programmes, events, and more.',
@@ -281,35 +303,35 @@ export default function ChatBot() {
         />
       )}
 
-      {/* ── FAB Button ──────────────────────────────────────────────── */}
+      {/* ── Side Tab Button (Sketch-matched) ─────────────────────────── */}
       <button
         id="gsu-chat-fab"
         onClick={() => setOpen(v => !v)}
         aria-label="Open GSU Virtual Assistant"
         style={{
-          position: 'fixed', bottom: 28, right: 28, zIndex: 9998,
-          width: 60, height: 60, borderRadius: '50%',
+          position: 'fixed', top: '60%', right: 0, zIndex: 9998,
+          transform: open ? 'translateX(100%)' : 'translateX(0)',
+          height: 60,
+          padding: '0 20px',
+          borderRadius: '30px 0 0 30px',
           background: `linear-gradient(135deg, ${G} 0%, #007a3d 100%)`,
-          color: 'white', border: '3px solid rgba(255,255,255,0.25)',
-          boxShadow: '0 8px 32px rgba(0,90,45,0.45)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s',
+          color: 'white', border: '2px solid rgba(255,255,255,0.3)',
+          boxShadow: '-4px 0 20px rgba(0,90,45,0.4)',
+          display: 'flex', alignItems: 'center', gap: 12,
+          cursor: 'pointer', transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
           visibility: open ? 'hidden' : 'visible',
           opacity: open ? 0 : 1,
         }}
-        onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.1)')}
-        onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
       >
-        <IconBot />
-
-        {/* Pulse ring */}
-        {!open && (
-          <span style={{
-            position: 'absolute', inset: -4, borderRadius: '50%',
-            border: `2px solid ${G}`, animation: 'chat-pulse 2s infinite',
-            pointerEvents: 'none',
-          }} />
-        )}
+        <div style={{ 
+          width: 32, height: 32, borderRadius: '10px', background: 'rgba(255,255,255,0.2)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <IconBot />
+        </div>
+        <div style={{ fontWeight: 800, fontSize: 14, letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>
+          {displayText}<span style={{ borderRight: '2px solid white', marginLeft: 2, animation: 'chat-cursor 0.8s infinite' }} />
+        </div>
       </button>
 
       {/* ── Chat Drawer ─────────────────────────────────────────────── */}
@@ -539,6 +561,10 @@ export default function ChatBot() {
           0%   { transform: scale(1); opacity: 0.8; }
           70%  { transform: scale(1.5); opacity: 0; }
           100% { transform: scale(1.5); opacity: 0; }
+        }
+        @keyframes chat-cursor {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
         }
         @keyframes typing-dot {
           0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
