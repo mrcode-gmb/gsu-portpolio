@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gsu-green: #005a2d;
+  --gsu-green-dark: #003c1e;
+  --gsu-green-light: #0f5a3c;
+  --gsu-gold: #0078b4;
+  --gsu-gold-light: #0078c3;
+  --gsu-gold-dark: #004b2d;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1a1a1a;
+}
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+.ticker-track {
+  animation: ticker-scroll 32s linear infinite;
+  white-space: nowrap;
+  display: inline-block;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp { animation: fadeUp 0.7s ease forwards; }
+.animate-fadeUp-delay { animation: fadeUp 0.7s 0.2s ease both; }
+.animate-fadeUp-delay2 { animation: fadeUp 0.7s 0.4s ease both; }
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.85); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #1B6B3A, #C9A84C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-line {
+  width: 56px;
+  height: 4px;
+  background: linear-gradient(90deg, #1B6B3A, #C9A84C);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #1B6B3A; border-radius: 3px; }
